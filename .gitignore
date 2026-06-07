@@ -54,3 +54,4 @@ SLICK1MAX/
 # Prebuilt object code is not shipped (GPL: ship source, not objects).
 *.a
 *.o
+*.bak*

@@ -74,7 +74,7 @@ class TimerRead:
         sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
 
         # 定义服务器地址和端口号
-        # server_address = ('172.21.30.77', 12345)
+        # server_address = ('<DEBUG_HOST_IP>', 12345)
         server_address = (tri_wave_ip, 12345)
         # message = b'This is the message.'
 

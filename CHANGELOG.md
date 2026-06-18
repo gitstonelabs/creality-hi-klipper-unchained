@@ -14,6 +14,10 @@
 
 - **Replaced private dev-LAN IPs and a debug host with placeholders** in the chelper build helpers (`make_T113arm.sh`, `make_mips.sh`, `shaper_calibrate_c/auto_mips.sh` now use `<PRINTER_IP>`) and `klippy/extras/timer_read.py` (now `<DEBUG_HOST_IP>`). Set your own values before use.
 
+### Verified
+
+- **Current against stock Hi_Klipper V1.1.0.50** (released 2025-11-07; diffed 2026-06-17). The published OTA and the IMAGEWTY recovery image for V1.1.0.50 were extracted and compared to this fork. Creality's own open modules (`auto_addr`, `external_material`, `io_remap`, `base_info`) are byte-identical, all six `.cpython-39.so` wrapper blobs are MD5-unchanged from the baseline these ports replaced, and the stock CFS firmware in the OTA (`cfs0_050_G32` / `cfs0_000_113`, nozzle `noz0_110_G30`, mcu `mcu0_110_G32`) matches what the ports were validated against. No new module or newly-readable func code. The fork tracks the latest stock release.
+
 ## [0.1.0] - 2026-06-05
 
 Initial fork. Creality's deployed Hi Klipper tree with the five genuinely closed `*.cpython-39.so` wrapper blobs replaced by open Python of the same Klipper section names (box, serial_485, motor_control, prtouch_v3, filament_rack), plus the added `creality_cfs` driver. The `prtouch_v2` blob and its orphaned loader were removed, since they are not used on the Hi. Creality's already-open modules (`auto_addr`, `external_material`, `steer`, `io_remap`) are kept as Creality's own source; the redundant compiled `.so` and the Cython intermediate for steer were dropped. No Creality binaries remain; Klipper's own `chelper` C helpers stay as source. Module maturity is mixed and stated per module, and nothing here is verified on hardware.

@@ -9,6 +9,7 @@
 ### Changed
 
 - **`klippy/extras/box.py`, `klippy/extras/motor_control.py`: synced the CFS open-stack connect, deploy-safety, and func-code-confirm changes** from canonical. Offline-verified, hardware-pending (the open CFS stack is reverted/stashed on the printer; stock CFS is live).
+- **`klippy/extras/motor_control.py`: synced the `push`-defaults-ON change** from canonical (byte-identical). The 2026-06-18 stock-HW capture wire-validated the FOC param idx-to-name map against both live servos (X `0x81` + the RMA-replaced Y `0x82`), so the open port re-pushes the validated tune at ready like stock, writing only differing params; set `push:0` to keep the flashed tune.
 
 ### Security
 
